@@ -58,3 +58,10 @@ Build defaults live in [Config/build.yaml](Config/build.yaml).
 `scripts/package.sh` builds archives from the signed app and the Vorkurs skill.
 See [verification](docs/verification.md) for completed checks and
 [integration fixtures](docs/integration-fixtures.md) for native API limits.
+
+## License
+
+Vorkurs source code and documentation are available under the
+[Apache License 2.0](LICENSE). The app icon, menu bar glyphs, and other branding
+assets listed in the [artwork license](ARTWORK-LICENSE.md) have separate terms.
+Third-party components retain their own licenses.
