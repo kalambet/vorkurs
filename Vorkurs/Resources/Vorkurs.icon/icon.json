@@ -1,0 +1,15 @@
+{
+  "fill-specializations": [
+    {"value":{"solid":"srgb:0.973,0.941,0.890,1.000"}},
+    {"appearance":"dark","value":{"solid":"srgb:0.125,0.145,0.196,1.000"}}
+  ],
+  "groups": [{
+    "layers": [
+      {"name":"Light geometry","image-name":"Light.png","glass":false,"hidden":false,"opacity-specializations":[{"value":1},{"appearance":"dark","value":0}]},
+      {"name":"Dark geometry","image-name":"Dark.png","glass":false,"hidden":false,"opacity-specializations":[{"value":0},{"appearance":"dark","value":1}]}
+    ],
+    "shadow":{"kind":"neutral","opacity":0.35},
+    "translucency":{"enabled":false,"value":0}
+  }],
+  "supported-platforms":{"squares":["macOS"]}
+}

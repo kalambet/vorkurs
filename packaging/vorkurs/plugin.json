@@ -1,0 +1,21 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "vorkurs",
+  "version": "0.1.0",
+  "description": "Use native Mail and Calendar through Vorkurs on a connected Mac.",
+  "author": {"name":"Peter Kalambet"},
+  "extensions": {"com.openai": {
+    "requires_local_executor": true,
+    "interface": {
+      "displayName":"Vorkurs",
+      "shortDescription":"Mail and Calendar on your Mac",
+      "longDescription":"Search the indexed mail archive and work with Calendar, drafts and explicitly approved sends through a separately configured private Vorkurs MCP connection.",
+      "developerName":"Peter Kalambet",
+      "category":"Productivity",
+      "capabilities":["Interactive"],
+      "logo":"./assets/light.png",
+      "logoDark":"./assets/dark.png",
+      "defaultPrompt":"Use Vorkurs on my connected Mac to help with my email and calendar."
+    }
+  }}
+}
