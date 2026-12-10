@@ -8,7 +8,7 @@ Vorkurs is a native macOS menu-bar app that gives MCP clients such as Dot scoped
 access to your Mac apps and local notes. You choose which integrations are enabled
 and what each client can read or change.
 
-![Vorkurs Clients pane showing per-integration permissions for an example assistant](docs/images/vorkurs-clients.jpg)
+![Vorkurs Clients pane showing per-integration permissions for an example assistant](docs/images/vorkurs-clients.png)
 
 ## Integrations
 
