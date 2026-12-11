@@ -15,7 +15,8 @@ are separate.
 When asked to set up Vorkurs, or when its tools are absent, read
 [connection setup](references/connection.md) and follow its first-run flow.
 Check the actual executing computer and available tools before asking the user
-to repeat setup. Prefer neurolambda for Dot requests from other devices.
+to repeat setup. Prefer the Mac running Vorkurs for Dot requests from other
+devices.
 If `vorkurs_status` is available, call it and continue with the requested work;
 do not rerun onboarding just because this is a new conversation.
 If setup is incomplete, guide the next missing step, distinguishing computer

@@ -56,7 +56,7 @@ Research: [research.md](research.md). User-selected name: **Vorkurs**.
 
 ## Outcome and boundaries
 
-Build a native macOS menu bar app on neurolambda that provides Calendar and Mail
+Build a native macOS menu bar app that provides Calendar and Mail
 MCP tools over private Tailscale HTTPS. Make the entire accessible Mail archive
 searchable through a persistent local index, including old and local-only mail.
 Provide a ChatGPT-only workflow skill and connection instructions, usable from
@@ -85,7 +85,7 @@ do not impose an age limit on the message archive.
 | Calendar | EventKit with explicit OS permission |
 | Mail | Fixed AppleScript handlers in the signed native Mail worker (approved Amendment A); bounded operation deadlines |
 | Storage | System SQLite C API behind a small Swift storage layer; FTS5; explicit schema migrations |
-| Network | Tailscale Serve; candidate HTTPS port 8443 → loopback port 8765, verified free before setup |
+| Network | Tailscale Serve; use an available private HTTPS port forwarding to the loopback listener |
 | Authentication | Separate revocable bearer credentials per client; secure random values in Keychain, never in the skill |
 | UI | Native MenuBarExtra menu and small Settings window; no custom controls |
 | Packaging | App bundle plus ChatGPT skill ZIP and tested local MCP setup; no public publication |
@@ -271,9 +271,10 @@ body in chunks. Cache availability does not depend on Mail currently responding.
 
 ## MCP, authentication and tools
 
-Bind `127.0.0.1:8765` after conflict checks. Tailscale candidate endpoint:
-`https://neurolambda.taila2fad.ts.net:8443/mcp`. Preserve existing port 443 → 8080.
-No Funnel, wildcard LAN listener, or changes to unrelated tailnet policies.
+Bind `127.0.0.1:8765` after conflict checks. Expose `/mcp` through private
+Tailscale Serve using the hostname and an available HTTPS port for that deployment.
+Preserve existing Serve routes; do not enable Funnel, bind a wildcard LAN
+listener, or change unrelated tailnet policies.
 
 Authenticate before session creation. Allocate a distinct SDK Server and
 StatefulHTTPServerTransport for each session; registry maps opaque session IDs to
@@ -2310,7 +2311,6 @@ and require an explicit grant on Dot's identified credential.
   missing. The existing authenticated MCP connector read the Mail mailbox
   inventory and nine calendars. Loopback and private HTTPS still return 401
   without authentication, and Tailscale routes retained their prior configuration.
-- Dot's selected credential name is `neurolambda`. The existing connector probe
-  is distinct from a request launched by Dot. The desktop accessibility tool
+- The existing connector probe is distinct from a request launched by Dot. The desktop accessibility tool
   could not open the menu-only installed app, so the real client grant check and
   the Dot task remain open. No new grants were applied to live credentials.

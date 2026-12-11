@@ -6,8 +6,8 @@ Implementation is in progress. This is not a completion certificate.
   6TAUQFD29R, bundle ID com.kalambet.vorkurs. No portal App ID created.
 - Installed development build at /Applications/Vorkurs.app.
 - Unauthenticated loopback MCP requests return HTTP 401.
-- Tailscale private HTTPS route 8443 proxies localhost:8765; existing 443→8080
-  configuration was inspected before/after and preserved. Funnel was not enabled.
+- The private Tailscale Serve route proxies the loopback MCP listener. Existing
+  routes were inspected before and after and preserved. Funnel was not enabled.
 - Session test verifies distinct authenticated clients, repeated JSON-RPC IDs
   across sessions, cross-client session rejection and revoked credentials.
 - Archive tests verify duplicate RFC IDs are not collapsed, repeated ingestion,
@@ -579,7 +579,7 @@ do not restore the old ledger blindly. No credentials were generated or rotated.
   pre-migration archive snapshot. SQLite schema 6 `quick_check` passed, with
   zero prior mail IDs, nonempty cached bodies or operation rows missing.
 - Both the local and private HTTPS MCP endpoints rejected an unauthenticated
-  request. The 443 and 8443 tailnet routes retained their prior targets.
+  request. Existing tailnet routes retained their prior targets.
   The existing authenticated connector read 65 cached Mail mailboxes and nine
   calendars after migration. No mail was sent.
 - Checked native UI behavior with a signed, isolated fixture and synthetic

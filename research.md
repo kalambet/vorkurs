@@ -21,17 +21,13 @@ returned aggregate counts only; no message bodies or calendar events were read.
 Repository inspection initially found an empty directory,
 with no existing code, AGENTS.md, ARCHITECTURE.md, or LIBRARIAN.md.
 
-## Machine evidence
+## Development environment
 
 - Apple silicon; macOS 27.2.1 (26B131).
 - Xcode 27.2 (27B52); Swift 6.4.2.
-- Tailscale.app installed; CLI available inside the app, not on PATH.
-- Tailscale 1.106.4 is running and this node is online.
-- Node DNS name: neurolambda.taila2fad.ts.net.
-- Existing Tailscale Serve HTTPS port 443 routes `/` to localhost:8080.
-  Preserve that service; select a free dedicated HTTPS port or carefully scoped
-  path after checking compatibility. Do not reset the Serve configuration.
-- Apple Container CLI and service 1.7.1 are running.
+- Tailscale 1.106.4 was installed and running on the development Mac.
+- Check existing Serve routes before choosing a free private HTTPS port or a
+  dedicated path. Do not reset unrelated routes.
 - Initial sandboxed service checks failed; authorized read-only checks outside
   the sandbox succeeded. This was an inspection restriction, not a service fault.
 
