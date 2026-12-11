@@ -1,15 +1,17 @@
 # Connection
 
-Vorkurs runs on neurolambda. Its private Streamable HTTP endpoint is:
+For a tailnet deployment, use the private Streamable HTTP endpoint configured
+for the Mac running Vorkurs. Replace the placeholders below with your own
+values; the endpoint is not a public service.
 
-`https://neurolambda.taila2fad.ts.net:8443/mcp`
+`https://<device>.<tailnet>.ts.net:<https-port>/mcp`
 
 ## First-run flow
 
-1. Identify the executing computer. Default to neurolambda, where Vorkurs runs.
-   From iPhone/iPad or another Mac, ask Dot to start a local task on neurolambda.
+1. Identify the executing computer. Prefer the Mac running Vorkurs.
+   From iPhone/iPad or another Mac, ask Dot to start a local task on that Mac.
    If local access is missing, have the user open Dot's profile in ChatGPT desktop
-   on neurolambda → Computers → Your computer → Allow access and confirm.
+   on the Vorkurs Mac → Computers → Your computer → Allow access and confirm.
    This grant must come from the user; a skill cannot supply it.
 2. Check whether Vorkurs tools already exist in that local task. If present, call
    `vorkurs_status`. A successful call skips configuration; an error requires
@@ -35,12 +37,12 @@ Vorkurs runs on neurolambda. Its private Streamable HTTP endpoint is:
    does not itself configure MCP. Ask the user to select the installed Vorkurs
    skill when automatic discovery does not find it.
 7. Test from the other Mac, then iPhone, then iPad using the same Dot:
-   “Use Vorkurs in a local task on neurolambda. Call vorkurs_status and report
+   “Use Vorkurs in a local task on the Mac running Vorkurs. Call vorkurs_status and report
    archive coverage. Then list my calendars. Make no changes.”
    Record each device's result independently. Confirm the local task executed
-   on neurolambda; a successful host probe does not prove mobile operation.
+   on the Vorkurs Mac; a successful host probe does not prove mobile operation.
    These messaging devices do not each need a Vorkurs credential when all tools
-   execute on neurolambda. A separate direct executor on the other Mac needs its
+   execute on the Vorkurs Mac. A separate direct executor on the other Mac needs its
    own MCP configuration, Tailscale reachability and per-client credential.
 
 Stop setup at the next missing user action, with a precise instruction and
@@ -60,11 +62,12 @@ client's authentication controls rather than assuming a particular token field.
 The documented local configuration supports `bearer_token_env_var` and a local
 `http_headers_helper`. Prefer a Keychain-backed helper when available. A shell
 `export` alone does not make an environment variable available to a desktop app.
-A non-secret configuration example is:
+A non-secret configuration example is below. Substitute the host and port from
+your private Serve configuration before using it.
 
 ```toml
 [mcp_servers.vorkurs]
-url = "https://neurolambda.taila2fad.ts.net:8443/mcp"
+url = "https://<device>.<tailnet>.ts.net:<https-port>/mcp"
 bearer_token_env_var = "VORKURS_MCP_TOKEN"
 ```
 
